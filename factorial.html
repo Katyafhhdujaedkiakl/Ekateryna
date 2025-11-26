@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вычисление факториала </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Вычисление факториала по формуле</h1>
+        <img src="global.jpg" alt="Фото" width="300"><br>
+
+        <p>Введите значения n, m1 и m2:</p>
+        <input type="text" id="n" size="2" value="4">! /
+        (<input type="text" id="m1" size="1" value="2">! *
+        <input type="text" id="m2" size="1" value="2">!)
+        <button onclick="Go()">=</button>
+        <p id="demo"></p>
+
+        <nav>
+            <a href="index.html">Главная</a> |
+            <a href="pascal.html">Треугольник Паскаля</a> |
+            <a href="binomial.html">Биномиальный коэффициент</a>
+        </nav>
+    </div>
+
+    <script>
+        function Factorial(n) {
+            if (n == 0) return 1;
+            return n * Factorial(n - 1);
+        }
+
+        function Go() {
+            let n = parseInt(document.getElementById("n").value);
+            let m1 = parseInt(document.getElementById("m1").value);
+            let m2 = parseInt(document.getElementById("m2").value);
+
+            if (isNaN(n) || isNaN(m1) || isNaN(m2) || n < 0 || m1 < 0 || m2 < 0) {
+                document.getElementById("demo").textContent = "Введите корректные значения!";
+                return;
+            }
+
+            let z = Factorial(n) / (Factorial(m1) * Factorial(m2));
+            document.getElementById("demo").textContent = "Результат: " + z;
+        }
+    </script>
+</body>
+</html>
